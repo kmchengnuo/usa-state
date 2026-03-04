@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore USA - State Showcase</title>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0f172a; /* 深蓝 */
+            --accent-color: #3b82f6; /* 亮蓝 */
+            --secondary-color: #ef4444; /* 红色点缀 */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        .lang-switch {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-switch:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            position: relative;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://picsum.photos/seed/usa_landscape/1920/1080');
+            background-size: cover;
+            background-position: center;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* 主要内容区域 */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+        }
+
+        /* 网格布局 */
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        /* 卡片设计 */
+        .state-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .state-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .state-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .state-abbr {
+            background: var(--bg-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 0.875rem;
+        }
+
+        /* 详情列表 */
+        .detail-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .detail-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: #eff6ff;
+            color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .item-content h4 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .item-content p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .states-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-flag-usa"></i>
+                <span data-i18n="brand">USA Discovery</span>
+            </div>
+            <button class="lang-switch" id="langToggle">
+                <i class="fas fa-globe"></i>
+                <span id="currentLang">中文</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="heroTitle">Discover the United States</h1>
+            <p data-i18n="heroSubtitle">Explore the economy, culture, and people of the diverse states across America.</p>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <main>
+        <div class="section-title">
+            <h2 data-i18n="featuredTitle">Featured States</h2>
+            <p data-i18n="featuredDesc">A glimpse into the heart of American life</p>
+        </div>
+
+        <div class="states-grid">
+            <!-- 加利福尼亚州 -->
+            <article class="state-card">
+                <img src="https://picsum.photos/seed/california/400/250" alt="California" class="card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="state-name" data-i18n="ca_name">California</span>
+                        <span class="state-abbr">CA</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_economy">Economy</h4>
+                                <p data-i18n="ca_economy">The 5th largest economy in the world, driven by technology, entertainment, and agriculture.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-film"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_culture">Culture</h4>
+                                <p data-i18n="ca_culture">Hollywood glamour, surf culture, and a hub of progressive arts & innovation.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-users"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_humanity">Humanity</h4>
+                                <p data-i18n="ca_humanity">A true melting pot of ethnicities and lifestyles, celebrated for its diversity.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 纽约州 -->
+            <article class="state-card">
+                <img src="https://picsum.photos/seed/newyork/400/250" alt="New York" class="card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="state-name" data-i18n="ny_name">New York</span>
+                        <span class="state-abbr">NY</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-building"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_economy">Economy</h4>
+                                <p data-i18n="ny_economy">Global financial center, Wall Street, and massive international trade.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-theater-masks"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_culture">Culture</h4>
+                                <p data-i18n="ny_culture">Broadway theater, world-class museums, and the fast-paced city life.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-handshake"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_humanity">Humanity</h4>
+                                <p data-i18n="ny_humanity">Immigrant history defines the spirit; ambitious, resilient, and cosmopolitan.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 德克萨斯州 -->
+            <article class="state-card">
+                <img src="https://picsum.photos/seed/texas/400/250" alt="Texas" class="card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="state-name" data-i18n="tx_name">Texas</span>
+                        <span class="state-abbr">TX</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-oil-well"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_economy">Economy</h4>
+                                <p data-i18n="tx_economy">Leader in oil, energy, cattle ranching, and a booming tech sector in Austin.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-guitar"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_culture">Culture</h4>
+                                <p data-i18n="tx_culture">Country music, BBQ festivals, rodeos, and strong independent spirit.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-heart"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_humanity">Humanity</h4>
+                                <p data-i18n="tx_humanity">Known for "Southern Hospitality," warm friendliness, and community pride.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 佛罗里达州 -->
+            <article class="state-card">
+                <img src="https://picsum.photos/seed/florida/400/250" alt="Florida" class="card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <span class="state-name" data-i18n="fl_name">Florida</span>
+                        <span class="state-abbr">FL</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-rocket"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_economy">Economy</h4>
+                                <p data-i18n="fl_economy">Tourism is king (Disney/ beaches), plus aerospace and agriculture (citrus).</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-umbrella-beach"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_culture">Culture</h4>
+                                <p data-i18n="fl_culture">Retirement communities, Latino influences, and a laid-back tropical vibe.</p>
+                            </div>
+                        </li>
+                        <li class="detail-item">
+                            <div class="icon-box"><i class="fas fa-sun"></i></div>
+                            <div class="item-content">
+                                <h4 data-i18n="cat_humanity">Humanity</h4>
+                                <p data-i18n="fl_humanity">Diverse population from Latin America and the Caribbean; active outdoor lifestyle.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p data-i18n="footer">&copy; 2023 USA State Showcase. Designed for educational purposes.</p>
+    </footer>
+
+    <!-- JavaScript 用于语言切换 -->
+    <script>
+        // 翻译数据字典
+        const translations = {
+            en: {
+                brand: "USA Discovery",
+                heroTitle: "Discover the United States",
+                heroSubtitle: "Explore the economy, culture, and people of the diverse states across America.",
+                featuredTitle: "Featured States",
+                featuredDesc: "A glimpse into the heart of American life",
+                cat_economy: "Economy",
+                cat_culture: "Culture",
+                cat_humanity: "Humanity",
+                ca_name: "California",
+                ca_economy: "The 5th largest economy in the world, driven by technology, entertainment, and agriculture.",
+                ca_culture: "Hollywood glamour, surf culture, and a hub of progressive arts & innovation.",
+                ca_humanity: "A true melting pot of ethnicities and lifestyles, celebrated for its diversity.",
+                ny_name: "New York",
+                ny_economy: "Global financial center, Wall Street, and massive international trade.",
+                ny_culture: "Broadway theater, world-class museums, and the fast-paced city life.",
+                ny_humanity: "Immigrant history defines the spirit; ambitious, resilient, and cosmopolitan.",
+                tx_name: "Texas",
+                tx_economy: "Leader in oil, energy, cattle ranching, and a booming tech sector in Austin.",
+                tx_culture: "Country music, BBQ festivals, rodeos, and strong independent spirit.",
+                tx_humanity: "Known for 'Southern Hospitality,' warm friendliness, and community pride.",
+                fl_name: "Florida",
+                fl_economy: "Tourism is king (Disney/ beaches), plus aerospace and agriculture (citrus).",
+                fl_culture: "Retirement communities, Latino influences, and a laid-back tropical vibe.",
+                fl_humanity: "Diverse population from Latin America and the Caribbean; active outdoor lifestyle.",
+                footer: "&copy; 2023 USA State Showcase. Designed for educational purposes."
+            },
+            zh: {
+                brand: "探索美国",
+                heroTitle: "发现美国之美",
+                heroSubtitle: "探索美国各州多元化的经济、文化和人文风貌。",
+                featuredTitle: "精选洲际",
+                featuredDesc: "深入窥探美国生活的核心",
+                cat_economy: "经济",
+                cat_culture: "文化",
+                cat_humanity: "人文",
+                ca_name: "加利福尼亚州",
+                ca_economy: "世界第五大经济体，由科技、娱乐业和农业驱动（硅谷与好莱坞）。",
+                ca_culture: "好莱坞的璀璨光芒、冲浪文化以及前卫艺术的创新中心。",
+                ca_humanity: "真正的民族大熔炉，汇聚了世界各地的族裔和生活方式。",
+                ny_name: "纽约州",
+                ny_economy: "全球金融中心，华尔街所在地，拥有巨大的国际贸易量。",
+                ny_culture: "百老汇戏剧、世界级博物馆以及快节奏的都市生活。",
+                ny_humanity: "移民历史铸就了其精神：雄心勃勃、坚韧不拔且极具国际化视野。",
+                tx_name: "德克萨斯州",
+                tx_economy: "石油、能源和畜牧业的领头羊，奥斯汀拥有蓬勃发展的科技产业。",
+                tx_culture: "乡村音乐、烧烤节、牛仔竞技以及强烈的独立精神。",
+                tx_humanity: "以“南方好客”著称，待人热情友好，极具社区自豪感。",
+                fl_name: "佛罗里达州",
+                fl_economy: "旅游业是支柱（迪士尼及海滩），同时拥有强大的航空航天和柑橘农业。",
+                fl_culture: "退休社区、拉丁文化影响以及悠闲的热带风情。",
+                fl_humanity: "拥有来自拉丁美洲和加勒比海的多元人口，热爱户外生活方式。",
+                footer: "&copy; 2023 美国州际展示. 仅供教育设计用途."
+            }
+        };
+
+        // 当前语言状态
+        let currentLanguage = 'en';
+
+        // 获取元素
+        const langToggleBtn = document.getElementById('langToggle');
+        const currentLangSpan = document.getElementById('currentLang');
+        const elementsToTranslate = document.querySelectorAll('[data-i18n]');
+
+        // 切换语言函数
+        function switchLanguage() {
+            // 切换状态
+            currentLanguage = currentLanguage === 'en' ? 'zh' : 'en';
+            
+            // 更新按钮文字
+            currentLangSpan.textContent = currentLanguage === 'en' ? '中文' : 'EN';
+
+            // 更新 HTML lang 属性
+            document.documentElement.lang = currentLanguage;
+
+            // 更新页面文本
+            elementsToTranslate.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLanguage][key]) {
+                    // 简单的淡入动画效果
+                    el.style.opacity = 0;
+                    setTimeout(() => {
+                        el.innerText = translations[currentLanguage][key];
+                        el.style.opacity = 1;
+                    }, 150);
+                }
+            });
+        }
+
+        // 绑定事件
+        langToggleBtn.addEventListener('click', switchLanguage);
+
+        // 为所有可翻译元素添加 CSS 过渡
+        elementsToTranslate.forEach(el => {
+            el.style.transition = 'opacity 0.2s ease';
+        });
+    </script>
+</body>
+</html>
